@@ -2,6 +2,47 @@
 
 `@example`のような`@`を伴った記法は「**タグ**」または「**アノテーション**」と呼ばれます。これらは似たものですが、違った特徴があります。
 
+## DocComment
+
+DocCommentはクラス・関数・メソッド・プロパティなどに記述することができる**特殊な**コメントです。通常のブロックコメントは `/* … */` ですが、DocCommentは必ず `/** … */` です。
+
+ * [`ReflectionClass::getDocComment()`](http://php.net/manual/ja/reflectionclass.getdoccomment.php)
+ * [`ReflectionClassConstant::getDocComment`](http://php.net/manual/ja/reflectionclassconstant.getdoccomment.php)
+ * [`ReflectionFunctionAbstract::getDocComment`](http://php.net/manual/ja/reflectionfunctionabstract.getdoccomment.php)
+ * [`ReflectionProperty::getDocComment`](http://php.net/manual/ja/reflectionproperty.getdoccomment.php)
+
+```php
+<?php
+
+// This is NOT DocComment
+class A {}
+
+/*
+ * This is NOT DocComment
+ */
+class B {}
+
+/**
+ * This is DocComment!!!!
+ */
+class C {}
+
+
+$a = new ReflectionClass(A::class);
+var_dump($a->getDocComment());
+// => bool(false)
+
+$b = new ReflectionClass(B::class);
+var_dump($b->getDocComment());
+// => bool(false)
+
+$c = new ReflectionClass(C::class);
+var_dump($c->getDocComment());
+// => string(33) "/**
+//  * This is DocComment!!!!
+//  */"
+```
+
 ## annotation
 
 ```php
@@ -82,3 +123,45 @@ Doctrineによる定義は[Doctrine Annotations](http://docs.doctrine-project.or
 
  * [`@mixin`](https://youtrack.jetbrains.com/issue/WI-1730)
  * [`@noinspection`](https://youtrack.jetbrains.com/issue/WI-5784)
+
+## PHPUnit
+
+これらのタグは[PHPUnit Manual – Appendix B. Annotations](https://phpunit.de/manual/current/en/appendixes.annotations.html)で定義されます。
+
+ * `@author`
+ * `@after`
+ * `@afterClass`
+ * `@backupGlobals`
+ * `@backupStaticAttributes`
+ * `@before`
+ * `@beforeClass`
+ * `@codeCoverageIgnore*`
+ * `@covers`
+ * `@coversDefaultClass`
+ * `@coversNothing`
+ * `@dataProvider`
+ * `@depends`
+ * `@expectedException`
+ * `@expectedExceptionCode`
+ * `@expectedExceptionMessage`
+ * `@expectedExceptionMessageRegExp`
+ * `@group`
+ * `@large`
+ * `@medium`
+ * `@preserveGlobalState`
+ * `@requires`
+ * `@runTestsInSeparateProcesses`
+ * `@runInSeparateProcess`
+ * `@small`
+ * `@test`
+ * `@testdox`
+ * `@ticket`
+ * `@uses`
+
+## PHP CodeSniffer (`phpcs`)
+
+phpcsの検査から除外されるためのコメント表記です。ただし、DocCommentではなく、通常のコメントに記述します。これらの表記は[Advanced Usage · squizlabs/PHP_CodeSniffer Wiki](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Advanced-Usage)に記載されます。
+
+ * `@codingStandardsIgnoreFile`
+ * `@codingStandardsIgnoreStart` and `@codingStandardsIgnoreEnd`
+ * `@codingStandardsIgnoreLine`

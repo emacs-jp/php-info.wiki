@@ -123,6 +123,8 @@ Doctrineによる定義は[Doctrine Annotations](http://docs.doctrine-project.or
 
  * [`@mixin`](https://youtrack.jetbrains.com/issue/WI-1730)
  * [`@noinspection`](https://youtrack.jetbrains.com/issue/WI-5784)
+   * Phanの `@suppress` に似ますが、書ける引数は(当然)異なります
+   * https://gist.github.com/discordier/ed4b9cba14652e7212f5#file-gistfile1-txt-L97
 
 ## PHPUnit
 
